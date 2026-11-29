@@ -85,6 +85,7 @@ export default function FolderScreen() {
               { label: "New subfolder", icon: "folder.badge.plus", onPress: newSubfolder, hidden: !canNest },
               { label: "Rename folder", icon: "pencil", onPress: () => void actions.rename(folder) },
               { label: "Move folder", icon: "folder", onPress: () => actions.move(folder) },
+              { label: "Export folder", icon: "square.and.arrow.up", onPress: () => router.push({ pathname: "/export", params: { folderId: id } }) },
               { label: "Delete folder", icon: "trash", destructive: true, onPress: () => void actions.remove(folder) },
             ]
           : []

@@ -2,11 +2,12 @@
   "expo": {
     "name": "LAABS Video Vault",
     "slug": "laabs-video-vault",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
+      "buildNumber": "7",
       "icon": "./assets/app.icon",
       "supportsTablet": true,
       "bundleIdentifier": "com.markmccoid.laabs-video-vault",
@@ -16,6 +17,37 @@
       "entitlements": {
         "com.apple.security.application-groups": [
           "group.com.markmccoid.laabs-video-vault"
+        ]
+      },
+      "infoPlist": {
+        "LSSupportsOpeningDocumentsInPlace": false,
+        "CFBundleDocumentTypes": [
+          {
+            "CFBundleTypeName": "LAABS Video Vault Folder",
+            "CFBundleTypeRole": "Viewer",
+            "LSHandlerRank": "Owner",
+            "LSItemContentTypes": [
+              "com.markmccoid.laabs-video-vault.vfolder"
+            ]
+          }
+        ],
+        "UTExportedTypeDeclarations": [
+          {
+            "UTTypeIdentifier": "com.markmccoid.laabs-video-vault.vfolder",
+            "UTTypeDescription": "LAABS Video Vault Folder",
+            "UTTypeConformsTo": [
+              "public.json",
+              "public.data"
+            ],
+            "UTTypeTagSpecification": {
+              "public.filename-extension": [
+                "vfolder"
+              ],
+              "public.mime-type": [
+                "application/vnd.laabs-video-vault.folder+json"
+              ]
+            }
+          }
         ]
       }
     },
@@ -48,7 +80,8 @@
             "../../node_modules/@expo-google-fonts/figtree/700Bold/Figtree_700Bold.ttf"
           ]
         }
-      ]
+      ],
+      "expo-sharing"
     ],
     "experiments": {
       "typedRoutes": true

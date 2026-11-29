@@ -13,6 +13,7 @@ import { api } from "@/lib/api";
 import { useFolders } from "@/lib/folders";
 import { useJustAdded } from "@/lib/justAdded";
 import { usePreferences, type LibraryLayout, type RatePicker, type ThemePreference } from "@/lib/preferences";
+import { pickFolderFile } from "@/lib/folderFiles";
 import { useShareSignOut } from "@/lib/shareBridge";
 import { GUTTER, type, useTheme } from "@/lib/theme";
 import { progressStore, signOutProgress } from "@/lib/watchProgress";
@@ -111,14 +112,12 @@ export default function Settings() {
         <Row icon="trash" label="Trash" detail={trash ? countLabel(trash.length) : undefined} onPress={() => router.push("/trash")} />
       </Group>
 
-      <GroupLabel>Export & import</GroupLabel>
+      <GroupLabel>Share folders</GroupLabel>
       <Group>
-        <Row icon="square.and.arrow.up" label="Export library" detail="JSON · soon" />
-        <Divider />
-        <Row icon="square.and.arrow.down" label="Import library" detail="From Files · soon" />
+        <Row icon="square.and.arrow.down" label="Import folder file" detail="From Files" onPress={() => void importFromFiles()} />
       </Group>
       <Text style={[type.meta, styles.note, { color: theme.muted }]}>
-        Exports hold folders, tags, links and notes, not the video files.
+        To share a folder, open it and choose Export folder from the … menu, or select videos and tap Export. You get a .vfolder file to send by AirDrop, Messages, or Mail.
       </Text>
 
       <GroupLabel>Adding videos</GroupLabel>
@@ -157,6 +156,15 @@ export default function Settings() {
       </Text>
     </ScrollView>
   );
+}
+
+async function importFromFiles() {
+  try {
+    const uri = await pickFolderFile();
+    if (uri) router.push({ pathname: "/import", params: { uri } });
+  } catch {
+    Alert.alert("Couldn't open Files", "Try again, or open the .vfolder file from the Files app.");
+  }
 }
 
 function Group({ children }: { children: ReactNode }) {

@@ -4,5 +4,5 @@
   "description": "Main window. Release builds load from the localhost server (src/lib.rs PORT), which Tauri treats as a remote URL.",
   "windows": ["main"],
   "remote": { "urls": ["http://localhost:41420/*"] },
-  "permissions": ["core:default", "core:window:allow-start-dragging"]
+  "permissions": ["core:default", "core:window:allow-start-dragging", "core:event:default"]
 }

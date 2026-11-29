@@ -10,3 +10,4 @@ export * from "./selection";
 export * from "./speedWell";
 export * from "./watchProgress";
 export * from "./progressStore";
+export * from "./folderFiles";

@@ -47,13 +47,13 @@ The app talks to production Convex, so backend changes must be live before the n
   - `apps/desktop/package.json`
   - `apps/desktop/src-tauri/tauri.conf.json`
   - `apps/desktop/src-tauri/Cargo.toml`
-- [ ] Run the tests and typecheck:
+- [ ] Run the tests and typecheck from Root folder:
   ```bash
   npm test && npm run typecheck
   ```
 
 ### 3. Build
-
+From Root folder
 ```bash
 npm run tauri -w @lvv/desktop -- build --target universal-apple-darwin
 ```

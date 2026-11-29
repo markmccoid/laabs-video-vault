@@ -272,3 +272,17 @@ mark { background: var(--color-accent-300); color: inherit; border-radius: 3px; 
 .signin-card { position: relative; width: min(400px, 100%); padding: var(--space-6); gap: var(--space-3); }
 .signin-card h2, .signin-card p { margin: 0; }
 .signin-card .btn-ghost { align-self: center; }
+
+/* ── Folder Files: export and import dialogs ─────────────────────── */
+.field-label { display: block; font-size: 12px; margin-bottom: 5px; color: color-mix(in srgb, var(--color-text) 75%, transparent); }
+.check-row, .field > .check-row { display: flex; margin-bottom: 0; color: inherit; align-items: center; gap: var(--space-2); padding: 3px 0; font-size: 14px; cursor: pointer; }
+.check-row input { accent-color: var(--color-accent); margin: 0; }
+.import-tree { max-height: 180px; overflow-y: auto; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md, 12px); background: color-mix(in srgb, var(--color-text) 5%, transparent); }
+.import-tree li { display: flex; justify-content: space-between; gap: var(--space-2); padding: 2px 0; }
+.import-tree li[data-top] .import-tree-name { font-family: var(--font-heading); font-size: 16px; }
+.import-tree-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.import-counts li { display: flex; justify-content: space-between; gap: var(--space-2); padding: 4px 0; border-bottom: 1px solid var(--color-divider); }
+.import-counts li.import-existing { padding-left: var(--space-3); font-size: 13px; border-bottom: 0; }
+.import-existing span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.link-button { padding: 0; border: 0; background: none; color: inherit; text-decoration: underline dotted; cursor: pointer; }
+.link-button:disabled { text-decoration: none; cursor: default; }

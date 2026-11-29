@@ -10,6 +10,7 @@ import { sameView, type View } from "../lib/views";
 import { ConfirmDialog, NewFolderDialog, RenameDialog } from "./Dialogs";
 import { Icon } from "./Icon";
 import { ContextMenu, type MenuItem } from "./Menu";
+import { ExportDialog } from "./FolderFileDialogs";
 import { useTagActions } from "./tagActions";
 import { useToast } from "./Toast";
 import { progressStore, signOutProgress } from "../lib/watchProgress";
@@ -107,6 +108,7 @@ export function Sidebar({
           />,
         ),
     },
+    { label: "Export folder…", onSelect: () => setDialog(<ExportDialog folder={folder} onClose={close} />) },
     { kind: "sep" },
     {
       label: "Delete folder…",

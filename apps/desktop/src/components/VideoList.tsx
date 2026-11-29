@@ -167,6 +167,7 @@ export function VideoList({
       { kind: "sep" },
       { label: `Move${several} to folder…`, kbd: "⇧⌘M", onSelect: () => actions.move(vs) },
       { label: "Tags…", kbd: "⌘T", onSelect: () => actions.editTags(vs) },
+      { label: `Export${several}…`, onSelect: () => actions.exportVideos(vs) },
       ...(view.kind === "justAdded" && !q
         ? [{ label: `Dismiss${several} from Just Added`, onSelect: () => actions.dismiss(vs) }]
         : []),
