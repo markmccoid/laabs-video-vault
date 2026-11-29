@@ -1,10 +1,11 @@
-import { MAX_FOLDER_DEPTH, emptySelection, justAddedSince, selectOnly } from "@lvv/core";
+import { MAX_FOLDER_DEPTH, emptySelection, justAddedSince, parseFolderFile, selectOnly } from "@lvv/core";
 import { useConvexAuth, useQuery } from "convex/react";
 import { Plus, Search } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { CommandPalette } from "./components/CommandPalette";
 import { useCommand } from "./components/Commands";
 import { AddVideoDialog, NewFolderDialog } from "./components/Dialogs";
+import { ImportDialog, ImportErrorDialog } from "./components/FolderFileDialogs";
 import { Icon } from "./components/Icon";
 import { Sidebar } from "./components/Sidebar";
 import { SignIn } from "./components/SignIn";
@@ -14,6 +15,7 @@ import { VideoList, isTrashView, useVideos, type Selection } from "./components/
 import { api, type Id } from "./lib/api";
 import { nextListMode, useListMode } from "./lib/listMode";
 import { useThemeChoice } from "./lib/theme";
+import { pickFolderFile, watchIncomingFolderFiles } from "./lib/folderFileIO";
 import { useProgressSync } from "./lib/watchProgress";
 import { MOD, type View } from "./lib/views";
 
@@ -71,11 +73,38 @@ function Library({ theme, onTheme }: { theme: ReturnType<typeof useThemeChoice>[
     );
   }, [view, select]);
 
-  const changeView = (v: View) => {
-    setView(v);
-    setSearch("");
-    select(null);
-  };
+  const changeView = useCallback(
+    (v: View) => {
+      setView(v);
+      setSearch("");
+      select(null);
+    },
+    [select],
+  );
+
+  // Folder Files: File › Import Folder File…, a Finder open, or a file dropped on the window.
+  const openFolderFile = useCallback(
+    (text: string) => {
+      const parsed = parseFolderFile(text);
+      const close = () => setDialog(null);
+      setDialog(
+        parsed.ok ? (
+          <ImportDialog file={parsed.file} onClose={close} onOpenFolder={(id) => changeView({ kind: "folder", id })} />
+        ) : (
+          <ImportErrorDialog title="Can't import this file" message={`${parsed.reason} Nothing was imported.`} onClose={close} />
+        ),
+      );
+    },
+    [changeView],
+  );
+  useEffect(
+    () =>
+      watchIncomingFolderFiles(openFolderFile, (message) =>
+        setDialog(<ImportErrorDialog title="Can't open this file" message={message} onClose={() => setDialog(null)} />),
+      ),
+    [openFolderFile],
+  );
+  useCommand("importFolderFile", () => void pickFolderFile().then((text) => text !== null && openFolderFile(text)));
 
   const focusSearch = () => {
     // The search field lives in the list, so bring the list back first.

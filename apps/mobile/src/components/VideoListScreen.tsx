@@ -167,7 +167,7 @@ export function SelectionToolbars({
   const none = ids.length === 0;
   const allSelected = !none && ids.length === allIds.length;
 
-  const openPicker = (pathname: "/move" | "/tag-picker") => {
+  const openPicker = (pathname: "/move" | "/tag-picker" | "/export") => {
     router.push({ pathname, params: { videoIds: encodeIds(ids) } });
     selection.finish();
   };
@@ -226,6 +226,10 @@ export function SelectionToolbars({
           <Stack.Toolbar.Spacer />
           <Stack.Toolbar.Button icon="tag" disabled={none} onPress={() => openPicker("/tag-picker")}>
             Tag
+          </Stack.Toolbar.Button>
+          <Stack.Toolbar.Spacer />
+          <Stack.Toolbar.Button icon="square.and.arrow.up" disabled={none} onPress={() => openPicker("/export")}>
+            Export
           </Stack.Toolbar.Button>
           {mode === "justAdded" && <Stack.Toolbar.Spacer />}
           {mode === "justAdded" && (

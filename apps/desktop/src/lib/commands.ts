@@ -36,6 +36,7 @@ export const COMMANDS = [
   // File
   { id: "addVideo", label: "Add Video…", menu: "File", shortcut: { key: "n", mod: true } },
   { id: "newFolder", label: "New Folder…", menu: "File", shortcut: { key: "n", mod: true, shift: true } },
+  { id: "importFolderFile", label: "Import Folder File…", menu: "File", shortcut: { key: "i", mod: true, shift: true }, sep: true },
   // Edit
   { id: "undo", label: "Undo", menu: "Edit", shortcut: { key: "z", mod: true }, inText: "native", inDialog: true },
   { id: "redo", label: "Redo", menu: "Edit", shortcut: { key: "z", mod: true, shift: true }, inText: "native", inDialog: true },

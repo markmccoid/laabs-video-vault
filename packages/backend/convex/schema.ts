@@ -109,6 +109,37 @@ export default defineSchema({
     .index("by_video", ["videoId"])
     .index("by_user_updated", ["userId", "updatedAt"]),
 
+  /**
+   * A Folder File import (docs/folder-files-plan.md): which folders it created
+   * or merged into (by the file's folder keys), for Undo Import and the summary.
+   */
+  imports: defineTable({
+    userId: v.id("users"),
+    state: v.union(v.literal("running"), v.literal("done"), v.literal("undoing"), v.literal("undone")),
+    /** Where the top folder went; undefined = top level. */
+    destinationId: v.optional(v.id("folders")),
+    rootFolderId: v.id("folders"),
+    /** Each folder in the file (by key) and the library folder it landed in. */
+    folders: v.array(v.object({ key: v.string(), folderId: v.id("folders") })),
+    /** Folders this import created (not ones it merged into). Undo deletes these. */
+    createdFolderIds: v.array(v.id("folders")),
+    timestampsAdded: v.number(),
+    /** New videos so far, to stagger their metadata fetches. */
+    addedCount: v.number(),
+  }).index("by_user", ["userId"]),
+
+  /** One per video an import touched. */
+  importItems: defineTable({
+    userId: v.id("users"),
+    importId: v.id("imports"),
+    videoId: v.id("videos"),
+    kind: v.union(v.literal("added"), v.literal("restored"), v.literal("existing")),
+    /** A restored video's folder while it was in Trash, so Undo can put it back. */
+    previousFolderId: v.optional(v.id("folders")),
+  })
+    .index("by_import_video", ["importId", "videoId"])
+    .index("by_user", ["userId"]),
+
   bookmarks: defineTable({
     userId: v.id("users"),
     videoId: v.id("videos"),

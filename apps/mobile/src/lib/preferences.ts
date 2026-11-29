@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { DEFAULT_FOLDER_FILE_INCLUDES, type FolderFileIncludes } from "@lvv/core";
 import { useSyncExternalStore } from "react";
 import { Appearance } from "react-native";
 
@@ -23,10 +24,12 @@ type Prefs = {
   /** Seconds the player's skip back / skip forward buttons jump. */
   jumpBack: number;
   jumpForward: number;
+  /** The export sheet's Notes / Timestamps / Tags toggles, as last used. */
+  exportIncludes: FolderFileIncludes;
 };
 
 const KEY = "lvv.prefs";
-const DEFAULTS: Prefs = { libraryLayout: "grid", theme: "system", recentSearches: [], timestampsOpen: true, youtubeControls: false, captions: false, defaultRate: 1, ratePicker: "menu", jumpBack: 10, jumpForward: 10 };
+const DEFAULTS: Prefs = { libraryLayout: "grid", theme: "system", recentSearches: [], timestampsOpen: true, youtubeControls: false, captions: false, defaultRate: 1, ratePicker: "menu", jumpBack: 10, jumpForward: 10, exportIncludes: DEFAULT_FOLDER_FILE_INCLUDES };
 
 /** Layouts the Library renders today; the others fall back to Grid. */
 export const SUPPORTED_LAYOUTS: LibraryLayout[] = ["grid", "tree"];
@@ -94,5 +97,6 @@ export function usePreferences() {
     setRatePicker: (ratePicker: RatePicker) => update({ ratePicker }),
     setJumpBack: (jumpBack: number) => update({ jumpBack }),
     setJumpForward: (jumpForward: number) => update({ jumpForward }),
+    setExportIncludes: (exportIncludes: FolderFileIncludes) => update({ exportIncludes }),
   };
 }

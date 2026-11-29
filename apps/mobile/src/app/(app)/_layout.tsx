@@ -1,5 +1,6 @@
 import { Stack } from "expo-router";
 import { useToast } from "@/components/Toast";
+import { usePendingImport } from "@/lib/folderFiles";
 import { useShareBridge } from "@/lib/shareBridge";
 import { fonts, radius, useTheme } from "@/lib/theme";
 import { useProgressSync } from "@/lib/watchProgress";
@@ -12,6 +13,7 @@ export default function AppLayout() {
   const theme = useTheme();
   const toast = useToast();
   useProgressSync();
+  usePendingImport();
   useShareBridge(({ added, dropped }) => {
     const parts = [added && `Added ${plural(added, "shared video")}`, dropped && `${plural(dropped, "link")} couldn't be added`];
     toast.show(parts.filter(Boolean).join(" · "));
@@ -55,6 +57,8 @@ export default function AppLayout() {
         <Stack.Screen name="tag-picker" options={{ ...sheet, sheetAllowedDetents: [0.6, 1] }} />
         <Stack.Screen name="new-folder" options={{ ...sheet, sheetAllowedDetents: [0.6, 1] }} />
         <Stack.Screen name="add" options={{ ...sheet, sheetAllowedDetents: [1] }} />
+        <Stack.Screen name="export" options={{ ...sheet, sheetAllowedDetents: [0.75, 1] }} />
+        <Stack.Screen name="import" options={{ ...sheet, sheetAllowedDetents: [1] }} />
       </Stack>
       {toast.element}
     </>

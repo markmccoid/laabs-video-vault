@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import { api, type ListVideo } from "../lib/api";
 import { originOf } from "../lib/moves";
 import { ConfirmDialog, MoveDialog } from "./Dialogs";
+import { ExportDialog } from "./FolderFileDialogs";
 import { TAG_INPUT_ID, TagsDialog } from "./TagEditor";
 import { useToast } from "./Toast";
 
@@ -53,6 +54,7 @@ export function useVideoActions() {
       if (field) field.focus();
       else setDialog(<TagsDialog videoIds={ids(vs)} onClose={close} />);
     },
+    exportVideos: (vs: ListVideo[]) => setDialog(<ExportDialog videoIds={ids(vs)} onClose={close} />),
     dismiss: (vs: ListVideo[]) =>
       void dismissMany({ videoIds: ids(vs) }).then(() => vs.length > 1 && toast(`Dismissed ${count(vs.length)}`)),
   };

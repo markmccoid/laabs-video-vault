@@ -18,7 +18,7 @@ _Avoid_: Recent, new, Just Added folder
 
 **Capture**:
 Getting a YouTube link from outside the app into the library: pasting, sharing from another app, the clipboard, Shortcuts, Quick Add, or the **Browser Extension**. Every capture route ends in the same "add a video" behavior (duplicate detection, restore from Trash, metadata fetch).
-_Avoid_: Import (reserved for `.vfolder` files)
+_Avoid_: Import (reserved for **Folder Files**)
 
 **Share Extension**:
 The app's entry in the iOS share sheet. It shows the shared video and lets the user pick a folder (Inbox by default) and add a note, then save or cancel. Nothing is saved until the user taps Save. If the video is already saved, it says where it is and offers to update its folder and note instead. It never opens the main app.
@@ -45,3 +45,23 @@ _Avoid_: Outbox, pending list
 **Watch Progress**:
 How far into a **Video** the user last got, kept per video and shared across their devices. Opening a video resumes from it, and library cards show it as a progress bar. An explicit start time (a Timestamp or a `?t=` link) wins over it, and watching from there updates it as usual. **Shorts** have no Watch Progress: they always start from the beginning.
 _Avoid_: Bookmark, position, resume point
+
+**Timestamp**:
+A user-made marker at a moment in a **Video**, with a short description. Chapters from the video's description look similar but aren't Timestamps: they come from YouTube and are never exported.
+_Avoid_: Bookmark (in UI and conversation), marker
+
+**Folder File**:
+A `.vfolder` file holding a folder (with its subfolders) or a selection of **Videos**, optionally with their notes, **Timestamps**, and tags. It's how one user shares videos with another; it isn't a backup.
+_Avoid_: Share link, backup, archive
+
+**Export**:
+Making a **Folder File** from a folder or a selection of **Videos**. The user chooses whether notes, **Timestamps**, and tags go in. Favorites, **Watch Progress**, and Trash never do.
+_Avoid_: Share (too broad), backup
+
+**Import**:
+Adding a **Folder File**'s contents to the library, at a destination the user picks. An import only ever adds: it never removes, moves, or overwrites anything the user already has. A **Video** the user already has stays in its folder and keeps its own notes (it takes the incoming ones only if it has none); one in Trash is restored into the imported folder.
+_Avoid_: Capture, restore, sync
+
+**Merge**:
+The **Import** choice used when a folder with the same name already exists at the destination: the incoming videos and subfolders are added to it. The alternatives are importing as a new folder ("Name (2)") or cancelling.
+_Avoid_: Overwrite, replace

@@ -100,8 +100,17 @@ async function purgeBatch(ctx: MutationCtx, userId: Id<"users">): Promise<boolea
     .query("folders")
     .withIndex("by_user_parent", (q) => q.eq("userId", userId))
     .take(PURGE_ROWS);
-  for (const doc of [...links, ...tags, ...folders]) await ctx.db.delete(doc._id);
-  return links.length + tags.length + folders.length > 0;
+  const importItems = await ctx.db
+    .query("importItems")
+    .withIndex("by_user", (q) => q.eq("userId", userId))
+    .take(PURGE_ROWS);
+  const imports = await ctx.db
+    .query("imports")
+    .withIndex("by_user", (q) => q.eq("userId", userId))
+    .take(PURGE_ROWS);
+  const rows = [...links, ...tags, ...folders, ...importItems, ...imports];
+  for (const doc of rows) await ctx.db.delete(doc._id);
+  return rows.length > 0;
 }
 
 export const purgeAccountData = internalMutation({
